@@ -5,7 +5,7 @@ const BUILTIN_PRESETS = [
     target: "photo",
     widthCm: 3.5,
     heightCm: 4.5,
-    dpi: 200,
+    dpi: 300,
     minKb: 20,
     maxKb: 300,
     note: "UPSC CSE / NDA Notice (20–300 KB, min 350×350 px)"
@@ -16,7 +16,7 @@ const BUILTIN_PRESETS = [
     target: "photo",
     widthCm: 3.5,
     heightCm: 4.5,
-    dpi: 200,
+    dpi: 300,
     minKb: 20,
     maxKb: 50,
     note: "SSC Notice (3.5×4.5 cm, 20–50 KB)"
@@ -219,6 +219,16 @@ function generateSampleImage(mode) {
     ctx.beginPath();
     ctx.arc(450, 475, 45, 0.15 * Math.PI, 0.85 * Math.PI);
     ctx.stroke();
+    // Subtle camera-grain texture so JPEG size behaves like a real phone photo
+    const imgData = ctx.getImageData(0, 0, c.width, c.height);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const n = ((i * 2654435761) % 17) - 8;
+      data[i] = Math.min(255, Math.max(0, data[i] + n));
+      data[i + 1] = Math.min(255, Math.max(0, data[i + 1] + n));
+      data[i + 2] = Math.min(255, Math.max(0, data[i + 2] + n));
+    }
+    ctx.putImageData(imgData, 0, 0);
   } else {
     c.width = 800;
     c.height = 350;
