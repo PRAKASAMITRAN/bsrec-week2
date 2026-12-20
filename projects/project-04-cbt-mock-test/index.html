@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT Mock Test Engine — Offline Exam Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Application Header -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="badge">OFFLINE · CBT</span>
+      <div>
+        <h1 id="headerTitle">CBT Mock Test Engine</h1>
+        <p id="headerSubtitle" class="subtitle">Computer-based exam simulator · Runs any JSON or CSV question file locally</p>
+      </div>
+    </div>
+    <div id="topbarActions" class="topbar-actions">
+      <span id="saveIndicator" class="save-indicator" hidden>Saved locally</span>
+      <button id="topResetBtn" class="btn btn-secondary btn-sm" type="button" hidden>Exit / New File</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: SETUP / FILE LOADER -->
+  <main id="setupScreen" class="setup-shell">
+    <section class="setup-hero card">
+      <div class="setup-intro">
+        <h2>Load a Question File &amp; Start Practising</h2>
+        <p>All answers, question status, and timer ticks are saved locally on your device after every action—refreshing mid-test loses nothing.</p>
+      </div>
+
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload JSON or CSV question file">
+        <input id="fileInput" type="file" accept=".json,.csv,application/json,text/csv" hidden />
+        <div class="drop-icon" aria-hidden="true">📄</div>
+        <p class="drop-title">Drop a <code>.json</code> or <code>.csv</code> question file here</p>
+        <p class="drop-sub">or <label for="fileInput" class="link-btn">browse from your computer</label></p>
+      </div>
+
+      <div id="loadError" class="alert-error" hidden></div>
+
+      <div class="sample-bar">
+        <span class="sample-label">Quick-load built-in harmless samples:</span>
+        <div class="sample-buttons">
+          <button id="loadSample1Btn" class="btn btn-secondary" type="button">Sample 1: PCM (15 Qs · +4/−1)</button>
+          <button id="loadSample2Btn" class="btn btn-secondary" type="button">Sample 2: CS &amp; Quant (10 Qs · Mixed Marking)</button>
+          <button id="loadSample3Btn" class="btn btn-secondary" type="button">Sample 3: Biology CSV (5 Qs)</button>
+          <button id="downloadTemplateBtn" class="btn btn-ghost" type="button">Download JSON Template</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="previewCard" class="card preview-card" hidden>
+      <div class="preview-header">
+        <div>
+          <span class="pill-tag">READY TO START</span>
+          <h3 id="previewTitle">Test Title</h3>
+          <p id="previewSubtitle" class="muted"></p>
+        </div>
+        <div class="preview-actions">
+          <label class="duration-override">
+            <span>Duration (min)</span>
+            <input id="durationOverrideInput" type="number" min="1" max="300" step="1" />
+          </label>
+          <button id="startTestBtn" class="btn btn-primary btn-lg" type="button">Start Mock Test →</button>
+        </div>
+      </div>
+
+      <div class="preview-stats">
+        <div class="stat-chip">
+          <span class="stat-k">Questions</span>
+          <strong id="previewQCount">0</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-k">Sections</span>
+          <strong id="previewSecCount">0</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-k">Max Marks</span>
+          <strong id="previewMaxMarks">0</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Subject Section</th>
+              <th>Questions</th>
+              <th>Correct</th>
+              <th>Wrong</th>
+              <th>Max Marks</th>
+            </tr>
+          </thead>
+          <tbody id="previewSectionsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="instructions-box">
+        <strong>CBT Evaluation Rules:</strong>
+        <span>“Answered” and “Answered &amp; Marked for Review” both count toward your score. “Marked for Review” without an option selected carries 0 marks.</span>
+      </div>
+    </section>
+
+    <details class="card format-guide">
+      <summary>Question File Format Guide (JSON &amp; CSV)</summary>
+      <div class="guide-grid">
+        <div>
+          <h4>JSON Schema</h4>
+          <pre class="code-block">{
+  "title": "My Mock Test",
+  "durationMinutes": 30,
+  "sections": [
+    { "id": "phy", "name": "Physics", "positiveMarks": 4, "negativeMarks": 1 }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "sectionId": "phy",
+      "prompt": "Unit of electric charge?",
+      "options": ["Volt", "Coulomb", "Ohm", "Tesla"],
+      "correctIndex": 1,
+      "explanation": "Optional explanation shown on result page."
+    }
+  ]
+}</pre>
+        </div>
+        <div>
+          <h4>CSV Columns</h4>
+          <pre class="code-block">section,positiveMarks,negativeMarks,prompt,optionA,optionB,optionC,optionD,correct,explanation
+Physics,4,1,"Unit of electric charge?","Volt","Coulomb","Ohm","Tesla",B,"Measured in coulombs."</pre>
+          <p class="muted small-note"><code>correct</code> can be <code>A</code>–<code>D</code> or <code>0</code>–<code>3</code>. Any number of sections with independent positive/negative marks is supported with no code changes.</p>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- SCREEN 2: ACTIVE CBT EXAM -->
+  <main id="examScreen" class="exam-shell" hidden>
+    <!-- Section Tabs + Countdown Timer Bar -->
+    <div class="exam-strip">
+      <div id="sectionTabs" class="section-tabs" role="tablist" aria-label="Subject Sections"></div>
+      <div class="exam-strip-right">
+        <div id="timerBox" class="timer-box" aria-live="polite">
+          <span class="timer-icon" aria-hidden="true">⏱</span>
+          <span id="timerDisplay">00:00</span>
+        </div>
+        <button id="openSubmitModalBtn" class="btn btn-danger" type="button">Submit Test</button>
+      </div>
+    </div>
+
+    <div class="exam-grid">
+      <!-- Question Canvas -->
+      <section class="card question-pane">
+        <div class="question-meta">
+          <div class="q-heading">
+            <span id="qSectionLabel" class="q-section-pill">Section</span>
+            <h2 id="qNumberLabel">Question 1 of 15</h2>
+          </div>
+          <div class="q-badges">
+            <span id="qMarkingBadge" class="marking-badge">+4 right, −1 wrong</span>
+            <span id="qTimeBadge" class="time-badge" title="Time spent on this question">Time: 00:00</span>
+            <span id="qReviewTag" class="review-tag" hidden>Marked for Review</span>
+          </div>
+        </div>
+
+        <div id="qPromptText" class="q-prompt"></div>
+        <div id="optionsContainer" class="options-list" role="radiogroup" aria-labelledby="qPromptText"></div>
+
+        <div class="question-footer">
+          <div class="footer-left">
+            <button id="clearBtn" class="btn btn-secondary" type="button">Clear Response</button>
+            <button id="markToggleBtn" class="btn btn-purple-outline" type="button">Mark for Review</button>
+            <button id="markNextBtn" class="btn btn-purple" type="button">Mark &amp; Next</button>
+          </div>
+          <div class="footer-right">
+            <button id="prevBtn" class="btn btn-secondary" type="button">← Previous</button>
+            <button id="nextBtn" class="btn btn-primary" type="button">Save &amp; Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Question Palette Sidebar -->
+      <aside class="card palette-pane">
+        <div class="palette-head">
+          <h3>Question Palette</h3>
+          <select id="paletteFilterSelect" aria-label="Filter palette">
+            <option value="all">All Sections</option>
+            <option value="current">Current Section Only</option>
+          </select>
+        </div>
+
+        <div id="paletteGridWrap" class="palette-groups"></div>
+
+        <div class="legend-grid">
+          <div class="legend-item"><span class="dot st-answered"></span><span>Answered (<strong id="cntAnswered">0</strong>)</span></div>
+          <div class="legend-item"><span class="dot st-not-answered"></span><span>Not Answered (<strong id="cntNotAnswered">0</strong>)</span></div>
+          <div class="legend-item"><span class="dot st-marked"></span><span>Marked (<strong id="cntMarked">0</strong>)</span></div>
+          <div class="legend-item"><span class="dot st-answered-marked"></span><span>Ans &amp; Marked (<strong id="cntAnsMarked">0</strong>)</span></div>
+          <div class="legend-item"><span class="dot st-not-visited"></span><span>Not Visited (<strong id="cntNotVisited">0</strong>)</span></div>
+        </div>
+
+        <div class="shortcut-hint muted">
+          Shortcuts: <kbd>A</kbd>–<kbd>D</kbd> select · <kbd>←</kbd>/<kbd>→</kbd> navigate · <kbd>M</kbd> mark
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- SCREEN 3: RESULT & ANALYTICS -->
+  <main id="resultScreen" class="result-shell" hidden>
+    <section class="card result-banner">
+      <div>
+        <span id="submitModeBadge" class="pill-tag">TEST COMPLETED</span>
+        <h2 id="resultTitle">Test Results</h2>
+        <p id="resultSubmeta" class="muted"></p>
+      </div>
+      <div class="result-actions no-print">
+        <button id="retakeBtn" class="btn btn-secondary" type="button">Retake Test</button>
+        <button id="loadAnotherBtn" class="btn btn-secondary" type="button">Load Another File</button>
+        <button id="exportResultBtn" class="btn btn-secondary" type="button">Export Result (.json)</button>
+        <button id="printResultBtn" class="btn btn-primary" type="button">Print Report</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="card kpi-card kpi-accent">
+        <span class="kpi-label">Total Score</span>
+        <strong id="kpiScore" class="kpi-value">0 / 0</strong>
+        <span id="kpiPercent" class="kpi-sub">0%</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Accuracy</span>
+        <strong id="kpiAccuracy" class="kpi-value">0%</strong>
+        <span id="kpiAttemptSummary" class="kpi-sub">0 attempted</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Breakdown</span>
+        <strong id="kpiBreakdown" class="kpi-value">0R · 0W · 0U</strong>
+        <span class="kpi-sub">Right · Wrong · Unattempted</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="kpi-label">Total Time Taken</span>
+        <strong id="kpiTime" class="kpi-value">00:00</strong>
+        <span id="kpiAvgTime" class="kpi-sub">Avg 0s / question</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Section-Wise Performance</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Marking</th>
+              <th>Questions</th>
+              <th>Correct</th>
+              <th>Wrong</th>
+              <th>Unattempted</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Time Spent</th>
+            </tr>
+          </thead>
+          <tbody id="sectionResultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="review-head">
+        <div>
+          <h3>Question-by-Question Review &amp; Time Spent</h3>
+          <p class="muted">Inspect answers, marks awarded, and exact time spent per question.</p>
+        </div>
+        <div class="filter-pills no-print" id="reviewFilters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="correct" type="button">Correct</button>
+          <button class="filter-btn" data-filter="wrong" type="button">Wrong</button>
+          <button class="filter-btn" data-filter="unattempted" type="button">Unattempted</button>
+          <button class="filter-btn" data-filter="marked" type="button">Marked</button>
+        </div>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="submitModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-card">
+      <h3 id="submitModalTitle">Submit Mock Test?</h3>
+      <p class="muted">Review your question counts before final submission. Once submitted, the timer stops and scores are calculated.</p>
+      <div id="modalSummaryGrid" class="modal-summary"></div>
+      <div class="modal-actions">
+        <button id="cancelSubmitBtn" class="btn btn-secondary" type="button">Back to Test</button>
+        <button id="confirmSubmitBtn" class="btn btn-danger" type="button">Confirm &amp; Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

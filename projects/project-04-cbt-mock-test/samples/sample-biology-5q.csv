@@ -1,0 +1,6 @@
+section,positiveMarks,negativeMarks,prompt,optionA,optionB,optionC,optionD,correct,explanation
+Biology,4,1,"Which organelle is known as the powerhouse of the cell?","Ribosome","Mitochondrion","Golgi apparatus","Lysosome",B,"Mitochondria generate most of the cell's ATP via aerobic respiration."
+Biology,4,1,"Which pigment gives green leaves their colour and absorbs light for photosynthesis?","Haemoglobin","Melanin","Chlorophyll","Carotene",C,"Chlorophyll absorbs red and blue wavelengths and reflects green light."
+Biology,4,1,"In humans, normal oxygenated blood is carried from the lungs to the heart by the:","Pulmonary vein","Pulmonary artery","Superior vena cava","Aorta",A,"Pulmonary veins carry oxygen-rich blood from the lungs to the left atrium."
+Biology,4,1,"Which vitamin is primarily synthesised in human skin upon exposure to sunlight?","Vitamin A","Vitamin C","Vitamin D","Vitamin K",C,"UVB rays convert 7-dehydrocholesterol in skin to vitamin D3."
+Biology,4,1,"DNA nucleotides pair specifically across the double helix. Adenine (A) pairs with:","Cytosine (C)","Guanine (G)","Uracil (U)","Thymine (T)",D,"In DNA, A pairs with T via two hydrogen bonds."

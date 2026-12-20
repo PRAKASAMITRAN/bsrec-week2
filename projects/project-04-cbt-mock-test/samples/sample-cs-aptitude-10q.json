@@ -1,0 +1,101 @@
+{
+  "title": "CS & Quantitative Aptitude Mock (10 Questions)",
+  "subtitle": "Variable Section Marking · Second Question File Demo",
+  "durationMinutes": 15,
+  "sections": [
+    {
+      "id": "cs",
+      "name": "Computer Science",
+      "positiveMarks": 4,
+      "negativeMarks": 1
+    },
+    {
+      "id": "quant",
+      "name": "Quantitative Aptitude",
+      "positiveMarks": 2,
+      "negativeMarks": 0.5
+    }
+  ],
+  "questions": [
+    {
+      "id": "cs1",
+      "sectionId": "cs",
+      "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correctIndex": 1,
+      "explanation": "Each comparison halves the remaining search interval, taking at most O(log n) steps."
+    },
+    {
+      "id": "cs2",
+      "sectionId": "cs",
+      "prompt": "Which data structure operates strictly on a First-In, First-Out (FIFO) principle?",
+      "options": ["Stack", "Queue", "Binary Heap", "Hash Table"],
+      "correctIndex": 1,
+      "explanation": "A queue inserts at the rear and removes from the front (FIFO)."
+    },
+    {
+      "id": "cs3",
+      "sectionId": "cs",
+      "prompt": "Which HTTP status code indicates that a requested resource was not found on the server?",
+      "options": ["200", "301", "404", "500"],
+      "correctIndex": 2,
+      "explanation": "404 Not Found is the standard client error status for missing resources."
+    },
+    {
+      "id": "cs4",
+      "sectionId": "cs",
+      "prompt": "In relational databases, which SQL clause is used to filter grouped rows after aggregation?",
+      "options": ["WHERE", "ORDER BY", "HAVING", "DISTINCT"],
+      "correctIndex": 2,
+      "explanation": "WHERE filters individual rows before grouping; HAVING filters groups created by GROUP BY."
+    },
+    {
+      "id": "cs5",
+      "sectionId": "cs",
+      "prompt": "How many bits make one byte?",
+      "options": ["4", "8", "16", "32"],
+      "correctIndex": 1,
+      "explanation": "One standard byte consists of 8 bits."
+    },
+    {
+      "id": "q1",
+      "sectionId": "quant",
+      "prompt": "A train travels 180 km in 3 hours at constant speed. What is its speed?",
+      "options": ["45 km/h", "50 km/h", "60 km/h", "90 km/h"],
+      "correctIndex": 2,
+      "explanation": "Speed = Distance / Time = 180 / 3 = 60 km/h."
+    },
+    {
+      "id": "q2",
+      "sectionId": "quant",
+      "prompt": "What is 15% of 200?",
+      "options": ["20", "25", "30", "35"],
+      "correctIndex": 2,
+      "explanation": "0.15 × 200 = 30."
+    },
+    {
+      "id": "q3",
+      "sectionId": "quant",
+      "prompt": "If 5 notebooks cost ₹125, how much do 8 notebooks cost at the same rate?",
+      "options": ["₹175", "₹200", "₹225", "₹250"],
+      "correctIndex": 1,
+      "explanation": "Each notebook costs ₹25, so 8 notebooks cost 8 × 25 = ₹200."
+    },
+    {
+      "id": "q4",
+      "sectionId": "quant",
+      "prompt": "What is the next number in the arithmetic sequence: 7, 13, 19, 25, ...?",
+      "options": ["29", "30", "31", "33"],
+      "correctIndex": 2,
+      "explanation": "Each term increases by 6: 25 + 6 = 31."
+    },
+    {
+      "id": "q5",
+      "sectionId": "quant",
+      "prompt": "The average of 12, 18, and 24 is:",
+      "options": ["16", "18", "20", "21"],
+      "correctIndex": 1,
+      "explanation": "(12 + 18 + 24) / 3 = 54 / 3 = 18."
+    }
+  ]
+}
