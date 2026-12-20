@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder — Offline A4 Resume Maker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="badge">OFFLINE · A4</span>
+      <div>
+        <h1>Resume Builder</h1>
+        <p class="subtitle">Live A4 preview, 3 distinct templates, drag-to-reorder sections, JSON save/load &amp; selectable PDF export.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select id="templateSelect" aria-label="Choose template">
+        <option value="classic">Template 1: Classic Academic</option>
+        <option value="sidebar">Template 2: Modern Sidebar</option>
+        <option value="minimal">Template 3: Bold Minimal</option>
+      </select>
+      <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load Sample</button>
+      <button id="saveJsonBtn" class="btn btn-secondary" type="button">Save Data (.json)</button>
+      <label class="btn btn-secondary file-btn">
+        Load Data
+        <input type="file" id="loadJsonInput" accept=".json,application/json" hidden />
+      </label>
+      <button id="exportPdfBtn" class="btn btn-primary" type="button">Export PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Form & Section Order -->
+    <aside class="editor-pane no-print">
+      <section class="card">
+        <h2>Personal Details</h2>
+        <div class="field-grid">
+          <label>Full Name <input id="fName" type="text" placeholder="Riya Sharma" /></label>
+          <label>Headline / Role <input id="fRole" type="text" placeholder="Computer Science Undergraduate" /></label>
+          <label>Email <input id="fEmail" type="email" placeholder="riya@example.com" /></label>
+          <label>Phone <input id="fPhone" type="text" placeholder="+91 98765 00000" /></label>
+          <label>Location <input id="fLocation" type="text" placeholder="Pune, India" /></label>
+          <label>Links (GitHub / Portfolio) <input id="fLinks" type="text" placeholder="github.com/riya-sample" /></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Sections (Drag to Reorder)</h2>
+          <span class="hint">Drag handle ⠿</span>
+        </div>
+        <div id="sectionsEditor" class="sections-list"></div>
+      </section>
+    </aside>
+
+    <!-- Right: Live A4 Preview -->
+    <section class="preview-pane">
+      <div id="resumeSheet" class="a4-sheet tpl-classic"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

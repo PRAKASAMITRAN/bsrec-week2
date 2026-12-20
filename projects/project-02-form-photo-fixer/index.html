@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Photo Fixer — Offline Exam Photo & Signature Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">OFFLINE</span>
+      <div>
+        <h1>Form Photo Fixer</h1>
+        <p class="subtitle">Resize, crop with face guide, and compress to exact KB limits — nothing leaves your device.</p>
+      </div>
+    </div>
+    <div class="preset-bar">
+      <label for="presetSelect">Form preset</label>
+      <select id="presetSelect"></select>
+      <button id="openCustomPresetBtn" class="btn btn-secondary" type="button">+ Custom Preset</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: Controls & Uploads -->
+    <section class="panel controls-panel">
+      <div class="mode-tabs" role="tablist">
+        <button id="tabPhoto" class="tab active" type="button" role="tab" aria-selected="true">Photo</button>
+        <button id="tabSignature" class="tab" type="button" role="tab" aria-selected="false">Signature</button>
+      </div>
+
+      <div class="upload-group">
+        <label class="upload-box" id="photoUploadLabel">
+          <input type="file" id="photoInput" accept="image/*" hidden />
+          <span class="upload-title">Upload Photo</span>
+          <span class="upload-hint" id="photoFileName">JPEG, PNG, WebP (works with large phone photos)</span>
+        </label>
+
+        <label class="upload-box" id="sigUploadLabel">
+          <input type="file" id="sigInput" accept="image/*" hidden />
+          <span class="upload-title">+ Signature</span>
+          <span class="upload-hint" id="sigFileName">Optional signature image</span>
+        </label>
+      </div>
+
+      <div class="spec-card" id="specCard">
+        <div class="spec-row">
+          <span class="spec-label">Size needed</span>
+          <strong id="specPhysical">3.5 × 4.5 cm</strong>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Output pixels</span>
+          <strong id="specPixels">413 × 531 px</strong>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">File size limit</span>
+          <strong id="specLimit">20 – 50 KB</strong>
+        </div>
+      </div>
+
+      <div class="sliders">
+        <div class="slider-row">
+          <label for="zoomRange">Zoom <span id="zoomVal">1.00×</span></label>
+          <input id="zoomRange" type="range" min="0.5" max="3.5" step="0.02" value="1" />
+        </div>
+        <div class="slider-row">
+          <label for="rotateRange">Rotate <span id="rotateVal">0°</span></label>
+          <input id="rotateRange" type="range" min="-15" max="15" step="0.5" value="0" />
+        </div>
+        <div class="slider-row checkbox-row">
+          <label><input type="checkbox" id="toggleFaceGuide" checked /> Show alignment guide</label>
+          <label><input type="checkbox" id="toggleWhiteBg" /> White background fill</label>
+        </div>
+      </div>
+
+      <div class="kb-meter">
+        <div class="kb-header">
+          <span>Compressed file size</span>
+          <span id="kbText">0 KB of 50 KB limit</span>
+        </div>
+        <div class="progress-track">
+          <div id="kbProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <p id="kbStatus" class="status-msg">Upload an image or load sample to begin.</p>
+      </div>
+
+      <div class="actions">
+        <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load Harmless Sample</button>
+        <button id="downloadBtn" class="btn btn-primary" type="button" disabled>Download Photo</button>
+      </div>
+    </section>
+
+    <!-- Right: Interactive Cropper & Output Preview -->
+    <section class="panel workspace-panel">
+      <div class="canvas-stage-wrap">
+        <div class="stage-header">
+          <span id="stageTitle">Photo Cropper (drag image to position inside face guide)</span>
+          <button id="resetCropBtn" class="btn-link" type="button">Reset position</button>
+        </div>
+        <div class="crop-stage" id="cropStage">
+          <canvas id="cropCanvas"></canvas>
+          <div id="faceGuideOverlay" class="face-guide" aria-hidden="true">
+            <div class="face-oval"></div>
+            <div class="shoulder-arc"></div>
+            <span class="guide-label">Align face inside oval</span>
+          </div>
+          <div id="sigGuideOverlay" class="sig-guide hidden" aria-hidden="true">
+            <div class="sig-box"></div>
+            <span class="guide-label">Keep signature inside box</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="output-preview">
+        <div>
+          <h3>Final Output Preview</h3>
+          <p class="muted" id="outputMeta">Exact dimensions &amp; JPEG quality chosen automatically to fit just under the KB limit.</p>
+        </div>
+        <div class="preview-thumb-wrap">
+          <img id="outputPreviewImg" alt="Compressed output preview" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Preset Modal -->
+  <dialog id="customPresetModal" class="modal">
+    <form method="dialog" id="customPresetForm" class="modal-card">
+      <h2>Add Custom Form Preset</h2>
+      <div class="form-grid">
+        <label>
+          Preset Name
+          <input type="text" id="cpName" placeholder="e.g. State PSC 2026" required />
+        </label>
+        <label>
+          Target
+          <select id="cpTarget">
+            <option value="photo">Photo</option>
+            <option value="signature">Signature</option>
+          </select>
+        </label>
+        <label>
+          Width (cm)
+          <input type="number" id="cpWidthCm" step="0.1" min="1" max="20" value="3.5" required />
+        </label>
+        <label>
+          Height (cm)
+          <input type="number" id="cpHeightCm" step="0.1" min="1" max="20" value="4.5" required />
+        </label>
+        <label>
+          DPI (default 300)
+          <input type="number" id="cpDpi" min="72" max="600" value="300" required />
+        </label>
+        <label>
+          Max Size (KB)
+          <input type="number" id="cpMaxKb" min="5" max="2000" value="50" required />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelCustomPreset" class="btn btn-secondary" type="button">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Preset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
