@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scribbly Notes — Offline Handwritten Notebook Pages</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="badge">OFFLINE · LOCAL FONTS</span>
+      <div>
+        <h1>Scribbly Notes</h1>
+        <p class="subtitle">Turn typed notes into natural, multi-page handwritten notebook sheets.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load 3-Page Sample</button>
+      <button id="saveImagesBtn" class="btn btn-secondary" type="button">Save Pages (PNG)</button>
+      <button id="exportPdfBtn" class="btn btn-primary" type="button">Save / Print PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="controls-pane no-print">
+      <div class="card">
+        <h2>Style &amp; Paper</h2>
+        <div class="control-grid">
+          <label>
+            Handwriting Style
+            <select id="fontSelect">
+              <option value="InkFree">Ink Free (Neat Pen)</option>
+              <option value="SegoePrint">Segoe Print (Casual)</option>
+              <option value="SegoeScript">Segoe Script (Cursive)</option>
+            </select>
+          </label>
+          <label>
+            Ink Colour
+            <select id="inkSelect">
+              <option value="#1d4ed8">Blue Ballpoint</option>
+              <option value="#1e293b">Classic Black</option>
+              <option value="#0f766e">Fountain Teal</option>
+              <option value="#6d28d9">Violet Gel</option>
+              <option value="#b91c1c">Red Margin Ink</option>
+            </select>
+          </label>
+          <label>
+            Paper Style
+            <select id="paperSelect">
+              <option value="ruled">Ruled Notebook</option>
+              <option value="grid">Graph / Grid</option>
+              <option value="dot">Ivory Dot Grid</option>
+            </select>
+          </label>
+          <label>
+            Natural Variation <span id="variationVal">70%</span>
+            <input id="variationRange" type="range" min="0" max="100" value="70" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card editor-card">
+        <div class="card-head">
+          <h2>Your Notes</h2>
+          <span id="pageCountBadge" class="page-badge">1 page</span>
+        </div>
+        <div class="meta-row">
+          <input id="noteTitle" type="text" placeholder="Topic / Chapter Title" />
+          <input id="noteDate" type="text" placeholder="Date (e.g. 21 Dec 2026)" />
+        </div>
+        <textarea id="noteInput" placeholder="Type or paste your revision notes here..."></textarea>
+        <p class="rule-note">
+          <strong>Rule:</strong> For your own notes only. Never submit its pages as handwritten schoolwork.
+        </p>
+      </div>
+    </aside>
+
+    <section class="preview-pane">
+      <div id="pagesContainer" class="pages-stack"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

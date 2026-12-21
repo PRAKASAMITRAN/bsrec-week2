@@ -18,7 +18,7 @@ All **17 projects** across the 4 sections, built offline-first and committed acr
 | Day 1 | Project 2 (Form Photo Fixer) | A · Web tools | Done |
 | Day 2 | Project 3 (Resume Builder) | A · Web tools | Done |
 | Day 3 | Project 4 (CBT Mock Test Engine) | A · Web tools | Done |
-| Day 4 | Project 5 (Scribbly Notes) | A · Web tools | Pending |
+| Day 4 | Project 5 (Scribbly Notes) | A · Web tools | Done |
 | Day 5 | Project 1 (PDF Studio — 29 tools) | A · Web tools | Pending |
 | Day 6 | Project 7 (Bill Book) | B · Phone apps | Pending |
 | Day 7 | Project 8 (Auto Rally) | B · Phone apps | Pending |
