@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Studio — 29 Offline PDF Tools</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">OFFLINE</span>
+      <div>
+        <h1>PDF Studio <span id="docInfo" class="doc-info">No PDF loaded</span></h1>
+        <p class="subtitle">Wi-Fi off · nothing leaves this laptop · 29 local tools</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="btn btn-secondary file-btn">
+        Open PDF
+        <input type="file" id="openPdfInput" accept="application/pdf,.pdf" hidden />
+      </label>
+      <button id="genSampleBtn" class="btn btn-secondary" type="button">50-Page Sample PDF</button>
+      <button id="savePdfBtn" class="btn btn-primary" type="button" disabled>Save PDF</button>
+    </div>
+  </header>
+
+  <div class="studio-shell">
+    <!-- Left: 5 Tool Groups -->
+    <aside class="group-nav">
+      <button class="group-btn active" data-group="organise" type="button">1. Organise <span>9</span></button>
+      <button class="group-btn" data-group="edit" type="button">2. Edit <span>9</span></button>
+      <button class="group-btn" data-group="stamp" type="button">3. Stamp <span>4</span></button>
+      <button class="group-btn" data-group="convert" type="button">4. Convert <span>3</span></button>
+      <button class="group-btn" data-group="finish" type="button">5. Finish <span>4</span></button>
+
+      <div id="statusLog" class="status-box">
+        Load a PDF or click <strong>50-Page Sample PDF</strong> to start.
+      </div>
+    </aside>
+
+    <!-- Center: Active Tool Strip + Canvas Stage -->
+    <main class="stage-area">
+      <div id="toolStrip" class="tool-strip"></div>
+      <div id="toolPanel" class="tool-panel hidden"></div>
+
+      <div class="canvas-viewport">
+        <div class="page-controls">
+          <button id="prevPageBtn" class="btn btn-secondary btn-sm" type="button" disabled>◀ Prev</button>
+          <span id="pageIndicator">Page 0 / 0</span>
+          <button id="nextPageBtn" class="btn btn-secondary btn-sm" type="button" disabled>Next ▶</button>
+        </div>
+        <div class="canvas-stack" id="canvasStack">
+          <canvas id="pdfCanvas"></canvas>
+          <canvas id="overlayCanvas"></canvas>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right: Page Thumbnails / Reorder -->
+    <aside class="thumbs-pane">
+      <div class="thumbs-head">Pages</div>
+      <div id="thumbsList" class="thumbs-list"></div>
+    </aside>
+  </div>
+
+  <!-- Hidden file inputs for Merge / Add Image / Images-to-PDF / Compare -->
+  <input type="file" id="mergePdfInput" accept="application/pdf,.pdf" multiple hidden />
+  <input type="file" id="addImageInput" accept="image/png,image/jpeg,image/webp" hidden />
+  <input type="file" id="imagesToPdfInput" accept="image/png,image/jpeg,image/webp" multiple hidden />
+  <input type="file" id="comparePdfInput" accept="application/pdf,.pdf" hidden />
+
+  <!-- Signature Pad Modal -->
+  <dialog id="signModal" class="modal">
+    <div class="modal-card">
+      <h3>Draw Your Signature</h3>
+      <canvas id="signPadCanvas" width="420" height="160"></canvas>
+      <div class="modal-actions">
+        <button id="clearSignBtn" class="btn btn-secondary" type="button">Clear</button>
+        <button id="cancelSignBtn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="useSignBtn" class="btn btn-primary" type="button">Place on Page</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script src="./vendor/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
