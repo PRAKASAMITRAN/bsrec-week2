@@ -1,0 +1,17 @@
+{
+  "name": "Bill Book — Offline Shop Billing",
+  "short_name": "Bill Book",
+  "description": "Offline billing app for small shops with UPI QR code, bill history, daily sales, and image sharing.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

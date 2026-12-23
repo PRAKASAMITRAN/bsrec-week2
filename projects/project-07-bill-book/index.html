@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Bill Book — Offline Shop Billing</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="app-header">
+      <div class="shop-brand">
+        <span class="shop-avatar" aria-hidden="true">₹</span>
+        <div>
+          <h1 id="headerShopName">Sharma Stores</h1>
+          <p id="headerSub" class="header-sub">Offline Bill Book · Flight-mode ready</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="installAppBtn" class="btn btn-install btn-sm" type="button" hidden>Install App</button>
+        <span id="offlineBadge" class="offline-pill">OFFLINE</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: NEW BILL -->
+    <main id="tabNewBill" class="tab-panel">
+      <section class="card bill-meta-card">
+        <div class="meta-row">
+          <div>
+            <span class="muted-label">Bill Number</span>
+            <strong id="draftBillNo" class="bill-no-badge">#105</strong>
+          </div>
+          <label class="customer-field">
+            <span class="muted-label">Customer (optional)</span>
+            <input id="customerInput" type="text" placeholder="Walk-in customer" maxlength="60" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Quick Item Picker -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Quick Add Items</h2>
+          <button id="toggleCustomItemBtn" class="btn btn-ghost btn-sm" type="button">+ Custom Item</button>
+        </div>
+        <div id="quickItemsGrid" class="quick-items-grid"></div>
+
+        <form id="customItemForm" class="custom-item-form" hidden>
+          <input id="customName" type="text" placeholder="Item name (e.g. Sugar)" required />
+          <div class="custom-row-3">
+            <input id="customQty" type="number" min="0.1" step="0.1" value="1" placeholder="Qty" required />
+            <input id="customUnit" type="text" value="pc" placeholder="Unit" />
+            <input id="customPrice" type="number" min="0" step="0.01" placeholder="Price ₹" required />
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Add to Bill</button>
+        </form>
+      </section>
+
+      <!-- Current Bill Lines -->
+      <section class="card">
+        <div class="section-head">
+          <h2>Bill Items (<span id="draftLineCount">0</span>)</h2>
+          <button id="clearDraftBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+        </div>
+        <div id="draftLinesList" class="draft-lines"></div>
+      </section>
+
+      <!-- Discount, Tax & Totals -->
+      <section class="card totals-card">
+        <div class="adjust-grid">
+          <label class="field-box">
+            <span>Discount</span>
+            <div class="input-group">
+              <input id="discountValueInput" type="number" min="0" step="0.01" value="0" />
+              <select id="discountTypeSelect" aria-label="Discount type">
+                <option value="flat">₹</option>
+                <option value="percent">%</option>
+              </select>
+            </div>
+          </label>
+          <label class="field-box">
+            <span>Tax (GST %)</span>
+            <input id="taxPercentInput" type="number" min="0" max="100" step="0.1" value="0" />
+          </label>
+        </div>
+
+        <div class="summary-rows">
+          <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">₹0.00</span></div>
+          <div class="sum-row"><span>Discount</span><span id="sumDiscount">−₹0.00</span></div>
+          <div class="sum-row"><span>Tax</span><span id="sumTax">+₹0.00</span></div>
+          <div class="sum-row grand"><span>Total</span><strong id="sumGrandTotal">₹0.00</strong></div>
+        </div>
+
+        <button id="generateBillBtn" class="btn btn-primary btn-block btn-lg" type="button">
+          Save Bill &amp; Show UPI QR
+        </button>
+      </section>
+    </main>
+
+    <!-- TAB 2: BILL HISTORY & DAILY TOTAL -->
+    <main id="tabHistory" class="tab-panel" hidden>
+      <section class="card sales-hero">
+        <div class="sales-top">
+          <div>
+            <span class="sales-kicker" id="salesFilterLabel">Today's Total Sales</span>
+            <strong id="salesTotalAmount" class="sales-amount">₹0.00</strong>
+            <span id="salesBillCount" class="sales-sub">0 bills</span>
+          </div>
+          <div class="sales-filter-group">
+            <button id="filterTodayBtn" class="chip-btn active" type="button">Today</button>
+            <button id="filterAllBtn" class="chip-btn" type="button">All Days</button>
+          </div>
+        </div>
+        <div class="sales-actions">
+          <button id="exportHistoryBtn" class="btn btn-secondary btn-sm" type="button">Export Bills (.json)</button>
+          <button id="newBillFromHistoryBtn" class="btn btn-primary btn-sm" type="button">+ New Bill</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Saved Bills</h2>
+          <input id="historySearchInput" class="search-input" type="search" placeholder="Search #bill or customer..." />
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: ITEM CATALOG -->
+    <main id="tabItems" class="tab-panel" hidden>
+      <section class="card">
+        <h2>Add / Update Shop Item</h2>
+        <form id="catalogForm" class="catalog-form">
+          <input id="catEditId" type="hidden" />
+          <input id="catNameInput" type="text" placeholder="Item name (e.g. Rice)" required />
+          <div class="custom-row-2">
+            <input id="catPriceInput" type="number" min="0" step="0.01" placeholder="Unit Price ₹" required />
+            <input id="catUnitInput" type="text" placeholder="Unit (kg, L, pc)" value="pc" required />
+          </div>
+          <div class="catalog-form-actions">
+            <button id="catSaveBtn" class="btn btn-primary" type="submit">Save Item</button>
+            <button id="catCancelEditBtn" class="btn btn-secondary" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Shop Item List (<span id="catalogCount">0</span>)</h2>
+        <div id="catalogList" class="catalog-list"></div>
+      </section>
+    </main>
+
+    <!-- TAB 4: SHOP PROFILE & INSTALL -->
+    <main id="tabShop" class="tab-panel" hidden>
+      <section class="card">
+        <h2>Shop Profile &amp; UPI Settings</h2>
+        <form id="shopForm" class="shop-form">
+          <label>
+            <span>Shop Name</span>
+            <input id="shopNameInput" type="text" required />
+          </label>
+          <label>
+            <span>Your UPI ID (for QR payments)</span>
+            <input id="shopUpiInput" type="text" placeholder="yourname@okaxis" required />
+            <small class="hint">Enter your real UPI ID to test scanning in GPay, PhonePe, Paytm, or BHIM (no payment needed).</small>
+          </label>
+          <div class="custom-row-2">
+            <label>
+              <span>Phone</span>
+              <input id="shopPhoneInput" type="text" placeholder="+91 98765 00000" />
+            </label>
+            <label>
+              <span>Default Tax %</span>
+              <input id="shopTaxInput" type="number" min="0" max="100" step="0.1" />
+            </label>
+          </div>
+          <label>
+            <span>Shop Address / Footer Note</span>
+            <input id="shopAddressInput" type="text" placeholder="Main Market, Sector 4" />
+          </label>
+          <label>
+            <span>Next Bill Number</span>
+            <input id="shopNextBillInput" type="number" min="1" step="1" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Save Shop Profile</button>
+          <span id="shopSavedMsg" class="saved-toast" hidden>Shop profile saved!</span>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Install on Phone &amp; Offline Data</h2>
+        <p class="muted-text">
+          <strong>Android (Chrome):</strong> Tap the <strong>Install App</strong> button above or menu <code>⋮ → Add to Home screen</code>.<br />
+          <strong>iPhone (Safari):</strong> Tap Share <code>□↑ → Add to Home Screen</code>.<br />
+          Once installed, Bill Book works 100% in flight mode and keeps all bills saved locally.
+        </p>
+        <div class="danger-row">
+          <button id="loadSampleDataBtn" class="btn btn-secondary btn-sm" type="button">Restore Sample Data</button>
+          <button id="resetAllDataBtn" class="btn btn-danger-outline btn-sm" type="button">Clear All Bills</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="NewBill" type="button">
+        <span class="nav-ico" aria-hidden="true">🧾</span>
+        <span>New Bill</span>
+      </button>
+      <button class="nav-btn" data-tab="History" type="button">
+        <span class="nav-ico" aria-hidden="true">📊</span>
+        <span>History</span>
+      </button>
+      <button class="nav-btn" data-tab="Items" type="button">
+        <span class="nav-ico" aria-hidden="true">📦</span>
+        <span>Items</span>
+      </button>
+      <button class="nav-btn" data-tab="Shop" type="button">
+        <span class="nav-ico" aria-hidden="true">🏪</span>
+        <span>Shop</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- RECEIPT + UPI QR MODAL -->
+  <div id="receiptModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="recShopTitle">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="pill-ready">BILL SAVED</span>
+        <button id="closeReceiptBtn" class="icon-close" type="button" aria-label="Close receipt">✕</button>
+      </div>
+
+      <div id="receiptPreviewCard" class="receipt-paper">
+        <div class="rec-header">
+          <div>
+            <h3 id="recShopTitle">Sharma Stores</h3>
+            <p id="recDateLine" class="rec-meta"></p>
+          </div>
+          <strong id="recBillNo" class="rec-no">#104</strong>
+        </div>
+
+        <p id="recCustomerLine" class="rec-customer" hidden></p>
+        <div id="recItemsList" class="rec-items"></div>
+        <div id="recBreakdown" class="rec-breakdown"></div>
+
+        <div class="rec-total-row">
+          <span>Total</span>
+          <strong id="recGrandTotal">₹0.00</strong>
+        </div>
+
+        <div class="qr-wrap">
+          <canvas id="upiQrCanvas" aria-label="UPI Payment QR Code"></canvas>
+          <p class="qr-caption">Scan with any UPI app to pay exact amount</p>
+          <p id="upiUriText" class="upi-uri"></p>
+        </div>
+      </div>
+
+      <div class="receipt-actions">
+        <button id="shareWhatsAppBtn" class="btn btn-whatsapp btn-block" type="button">
+          Share on WhatsApp (Image)
+        </button>
+        <button id="downloadReceiptPngBtn" class="btn btn-secondary btn-block" type="button">
+          Save Bill Image (.png)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
