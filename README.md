@@ -23,7 +23,7 @@ All **17 projects** across the 4 sections, built offline-first and committed acr
 | Day 6 | Project 7 (Bill Book) | B · Phone apps | Done |
 | Day 7 | Project 8 (Auto Rally) | B · Phone apps | Done |
 | Day 8 | Project 6 (Reel Monster — Android) | B · Phone apps | Done |
-| Day 9 | Project 9 (YouTube Focus Board) | C · Chrome extensions | Pending |
+| Day 9 | Project 9 (YouTube Focus Board) | C · Chrome extensions | Done |
 | Day 10 | Project 10 (Job Clipper) | C · Chrome extensions | Pending |
 | Day 11 | Project 11 (Circle to Fix) | C · Chrome extensions | Pending |
 | Day 12 | Project 12 (Chat Saver) | C · Chrome extensions | Pending |

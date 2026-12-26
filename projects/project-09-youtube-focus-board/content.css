@@ -1,0 +1,210 @@
+/* Distraction Hiding Rules (applied via <html> attributes for instant SPA updates) */
+html[data-ytfb-hide-shorts="true"] ytd-rich-shelf-renderer[is-shorts],
+html[data-ytfb-hide-shorts="true"] ytd-reel-shelf-renderer,
+html[data-ytfb-hide-shorts="true"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-ytfb-hide-shorts="true"] ytd-guide-entry-renderer a[title="Shorts"],
+html[data-ytfb-hide-shorts="true"] ytd-video-renderer:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+html[data-ytfb-hide-recs="true"] #related,
+html[data-ytfb-hide-recs="true"] ytd-watch-next-secondary-results-renderer,
+html[data-ytfb-hide-recs="true"] ytd-browse[page-subtype="home"] #contents,
+html[data-ytfb-hide-recs="true"] .ytp-endscreen-content {
+  display: none !important;
+}
+
+html[data-ytfb-hide-comments="true"] ytd-comments#comments {
+  display: none !important;
+}
+
+/* "Why are you here?" 60-minute Gate Overlay */
+#ytfb-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#ytfb-gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+
+#ytfb-gate-card h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+#ytfb-gate-card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #475569;
+}
+
+#ytfb-gate-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+#ytfb-gate-submit {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* In-page Study & Timestamp Notes Panel */
+#ytfb-board-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 330px;
+  max-height: 74vh;
+  z-index: 2147483000;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#ytfb-board-panel.collapsed .ytfb-panel-body {
+  display: none;
+}
+
+.ytfb-panel-head {
+  background: #1d4ed8;
+  color: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ytfb-panel-head button {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ytfb-panel-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ytfb-sec-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin: 0 0 4px;
+}
+
+.ytfb-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ytfb-btn-primary {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  text-align: center;
+}
+
+.ytfb-note-form {
+  display: flex;
+  gap: 6px;
+}
+
+.ytfb-note-form input {
+  flex: 1;
+  padding: 6px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.ytfb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ytfb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 12px;
+}
+
+.ytfb-row-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #0f172a;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  flex: 1;
+}
+
+.ytfb-row-link strong {
+  color: #1d4ed8;
+}
+
+.ytfb-del-btn {
+  border: none;
+  background: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 12px;
+}

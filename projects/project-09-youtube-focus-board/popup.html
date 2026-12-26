@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YouTube Focus Board</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="pop-head">
+    <div>
+      <h1>YouTube Focus Board</h1>
+      <p id="todayTimeText" class="muted">Today: 0 min</p>
+    </div>
+    <span id="gateStatusBadge" class="badge">Locked</span>
+  </header>
+
+  <section class="card">
+    <h2>Hide Distractions</h2>
+    <label class="switch-row"><span>Hide Shorts</span><input id="swShorts" type="checkbox" /></label>
+    <label class="switch-row"><span>Hide Recommendations</span><input id="swRecs" type="checkbox" /></label>
+    <label class="switch-row"><span>Hide Comments</span><input id="swComments" type="checkbox" /></label>
+    <label class="switch-row"><span>"Why are you here?" 60m Gate</span><input id="swGate" type="checkbox" /></label>
+    <button id="relockBtn" class="btn-secondary" type="button">Lock YouTube Now</button>
+  </section>
+
+  <section class="card">
+    <h2>Study List (<span id="studyCount">0</span>)</h2>
+    <div id="popupStudyList" class="list"></div>
+  </section>
+
+  <section class="card" id="activeNotesSection" hidden>
+    <h2>Notes on Active Video</h2>
+    <div id="popupNotesList" class="list"></div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
