@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.ReelMonster" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#DB2777</item>
+        <item name="colorSecondary">#F59E0B</item>
+    </style>
+</resources>

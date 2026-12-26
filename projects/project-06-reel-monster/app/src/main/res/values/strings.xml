@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Reel Monster</string>
+    <string name="accessibility_desc">Counts Instagram Reels and YouTube Shorts automatically for Reel Monster (100% offline, never leaves your phone).</string>
+</resources>
