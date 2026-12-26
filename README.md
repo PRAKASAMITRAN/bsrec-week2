@@ -21,7 +21,7 @@ All **17 projects** across the 4 sections, built offline-first and committed acr
 | Day 4 | Project 5 (Scribbly Notes) | A · Web tools | Done |
 | Day 5 | Project 1 (PDF Studio — 29 tools) | A · Web tools | Done |
 | Day 6 | Project 7 (Bill Book) | B · Phone apps | Done |
-| Day 7 | Project 8 (Auto Rally) | B · Phone apps | Pending |
+| Day 7 | Project 8 (Auto Rally) | B · Phone apps | Done |
 | Day 8 | Project 6 (Reel Monster — Android) | B · Phone apps | Pending |
 | Day 9 | Project 9 (YouTube Focus Board) | C · Chrome extensions | Pending |
 | Day 10 | Project 10 (Job Clipper) | C · Chrome extensions | Pending |
