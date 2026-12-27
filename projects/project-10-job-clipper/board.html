@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Clipper — Application Board</title>
+  <link rel="stylesheet" href="board.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">OFFLINE · BOARD</span>
+      <div>
+        <h1>Job Clipper Board</h1>
+        <p class="subtitle">Drag cards across Saved, Applied, Interview, and Result · Export anytime as CSV</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search role, company, notes..." />
+      <button id="testReminderBtn" class="btn btn-secondary" type="button">Test Reminder</button>
+      <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export CSV</button>
+      <button id="addJobBtn" class="btn btn-primary" type="button">+ Add Job</button>
+    </div>
+  </header>
+
+  <div id="reminderBanner" class="reminder-banner" hidden></div>
+
+  <main class="board-grid" id="boardGrid">
+    <section class="column" data-stage="Saved">
+      <div class="col-head">
+        <h2>Saved</h2>
+        <span class="col-count" id="cntSaved">0</span>
+      </div>
+      <div class="col-cards" id="colSaved"></div>
+    </section>
+
+    <section class="column" data-stage="Applied">
+      <div class="col-head">
+        <h2>Applied</h2>
+        <span class="col-count" id="cntApplied">0</span>
+      </div>
+      <div class="col-cards" id="colApplied"></div>
+    </section>
+
+    <section class="column" data-stage="Interview">
+      <div class="col-head">
+        <h2>Interview</h2>
+        <span class="col-count" id="cntInterview">0</span>
+      </div>
+      <div class="col-cards" id="colInterview"></div>
+    </section>
+
+    <section class="column" data-stage="Result">
+      <div class="col-head">
+        <h2>Result</h2>
+        <span class="col-count" id="cntResult">0</span>
+      </div>
+      <div class="col-cards" id="colResult"></div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Job Modal -->
+  <div id="editModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Edit Job</h3>
+      <form id="editForm" class="edit-form">
+        <input id="mId" type="hidden" />
+        <label>Role / Title <input id="mRole" type="text" required /></label>
+        <label>Company <input id="mCompany" type="text" required /></label>
+        <label>Job Link <input id="mLink" type="url" required /></label>
+        <div class="row-2">
+          <label>Deadline <input id="mDeadline" type="date" /></label>
+          <label>Stage
+            <select id="mStage">
+              <option value="Saved">Saved</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Result">Result</option>
+            </select>
+          </label>
+        </div>
+        <label>Notes <textarea id="mNotes" rows="2" placeholder="Optional interview notes or referral"></textarea></label>
+        <div class="modal-actions">
+          <button id="deleteJobBtn" class="btn btn-danger-outline" type="button">Delete</button>
+          <div class="right-btns">
+            <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+            <button class="btn btn-primary" type="submit">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="board.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Job Clipper</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="pop-header">
+    <div>
+      <h1>Save This Job</h1>
+      <p id="detectStatus" class="muted">Reading active page...</p>
+    </div>
+    <button id="openBoardBtn" class="btn-link" type="button">Open Board ↗</button>
+  </header>
+
+  <form id="clipForm" class="clip-form">
+    <label>
+      <span>Role / Title</span>
+      <input id="fRole" type="text" placeholder="e.g. Data Analyst Intern" required />
+    </label>
+    <label>
+      <span>Company</span>
+      <input id="fCompany" type="text" placeholder="e.g. Nova Labs" required />
+    </label>
+    <label>
+      <span>Job Link</span>
+      <input id="fLink" type="url" placeholder="https://..." required />
+    </label>
+    <div class="row-2">
+      <label>
+        <span>Deadline</span>
+        <input id="fDeadline" type="date" />
+      </label>
+      <label>
+        <span>Stage</span>
+        <select id="fStage">
+          <option value="Saved">Saved</option>
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Result">Result</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn-primary" type="submit">Add to Board</button>
+  </form>
+
+  <div id="savedToast" class="saved-toast" hidden>Saved to board!</div>
+
+  <footer class="pop-footer">
+    <span id="boardCountText">0 applications tracked</span>
+    <span id="dueSoonText" class="due-pill" hidden></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
