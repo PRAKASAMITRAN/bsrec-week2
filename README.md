@@ -25,7 +25,7 @@ All **17 projects** across the 4 sections, built offline-first and committed acr
 | Day 8 | Project 6 (Reel Monster — Android) | B · Phone apps | Done |
 | Day 9 | Project 9 (YouTube Focus Board) | C · Chrome extensions | Done |
 | Day 10 | Project 10 (Job Clipper) | C · Chrome extensions | Done |
-| Day 11 | Project 11 (Circle to Fix) | C · Chrome extensions | Pending |
+| Day 11 | Project 11 (Circle to Fix) | C · Chrome extensions | Done |
 | Day 12 | Project 12 (Chat Saver) | C · Chrome extensions | Pending |
 | Day 13 | Project 13 (Style Spy) | C · Chrome extensions | Pending |
 | Day 14 | Project 14 (Tab Goblin) | C · Chrome extensions | Pending |
