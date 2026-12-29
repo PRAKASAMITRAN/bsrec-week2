@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chat Saver</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="pop-head">
+    <div>
+      <h1>Save This Chat</h1>
+      <p id="siteSubtitle" class="muted">Scanning active tab...</p>
+    </div>
+    <span id="msgCountBadge" class="badge">0 msgs</span>
+  </header>
+
+  <label class="field">
+    <span>File Name (from chat title)</span>
+    <input id="filenameInput" type="text" placeholder="ai-chat" />
+  </label>
+
+  <div class="stats-row">
+    <span>Messages: <strong id="statMsgs">0</strong></span>
+    <span>Code blocks: <strong id="statCodes">0</strong></span>
+  </div>
+
+  <div class="mode-row">
+    <label><input type="radio" name="saveMode" value="all" checked /> Full Chat</label>
+    <label><input type="radio" name="saveMode" value="selected" /> Select Messages</label>
+  </div>
+
+  <div id="selectorBox" class="selector-box" hidden>
+    <div class="sel-actions">
+      <button id="selAllBtn" type="button">Select All</button>
+      <button id="selNoneBtn" type="button">Select None</button>
+    </div>
+    <div id="msgCheckboxList" class="msg-list"></div>
+  </div>
+
+  <div id="errorBox" class="error-box" hidden></div>
+
+  <div class="export-actions">
+    <button id="savePdfBtn" class="btn-primary" type="button">Save as PDF</button>
+    <button id="saveMdBtn" class="btn-secondary" type="button">Save as Markdown (.md)</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
