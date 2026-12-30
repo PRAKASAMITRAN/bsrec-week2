@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Style Spy</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="pop-head">
+    <div>
+      <h1>Style Spy</h1>
+      <p id="siteNameText" class="muted">Inspecting active page...</p>
+    </div>
+    <span id="copyToast" class="copy-toast" hidden>Copied!</span>
+  </header>
+
+  <div id="errorBox" class="error-box" hidden></div>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>Colours (Click to Copy)</h2>
+      <span class="hint">Ranked by usage</span>
+    </div>
+    <div id="colorsGrid" class="colors-grid"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>Fonts (Click to Copy)</h2>
+      <span class="hint">Family · Weight · Size</span>
+    </div>
+    <div id="fontsList" class="fonts-list"></div>
+  </section>
+
+  <div class="kit-save-bar">
+    <input id="kitNameInput" type="text" placeholder="Kit name (e.g. Nice Design)" />
+    <button id="saveKitBtn" class="btn-secondary" type="button">Save Kit</button>
+  </div>
+
+  <button id="copyCssBtn" class="btn-primary" type="button">Copy as CSS</button>
+
+  <section class="card saved-section">
+    <h2>Saved Kits (<span id="savedCount">0</span>)</h2>
+    <div id="savedKitsList" class="saved-list"></div>
+  </section>
+
+  <script src="scanner.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
