@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Goblin</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="goblin-head">
+    <div>
+      <h1 id="openCountText">0 tabs open</h1>
+      <p id="moodSubText" class="muted">0 asleep · goblin is chill</p>
+    </div>
+    <div id="goblinAvatar" class="goblin-avatar" aria-hidden="true">😌</div>
+  </header>
+
+  <div class="action-bar">
+    <button id="saveSessionBtn" class="btn-secondary" type="button">Save session</button>
+    <button id="feedGoblinBtn" class="btn-primary" type="button">Feed the goblin</button>
+  </div>
+
+  <div id="statusToast" class="status-toast" hidden></div>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>Ignored Tabs (Oldest First)</h2>
+      <span class="hint">Click sleeping tab to wake</span>
+    </div>
+    <div id="tabsList" class="tabs-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>Keep List (Never Touched)</h2>
+    </div>
+    <form id="keepForm" class="keep-form">
+      <input id="keepInput" type="text" placeholder="Domain or keyword (e.g. form)" />
+      <button class="btn-secondary btn-sm" type="submit">Add</button>
+    </form>
+    <div id="keepChips" class="keep-chips"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head">
+      <h2>Saved Sessions (<span id="sessionCount">0</span>)</h2>
+    </div>
+    <div id="sessionsList" class="sessions-list"></div>
+  </section>
+
+  <script src="goblin.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
