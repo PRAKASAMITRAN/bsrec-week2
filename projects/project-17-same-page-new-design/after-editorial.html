@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHNOVA 2026 — Robotics, Code &amp; Music</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-elevated: #17202b;
+      --ink: #eef2f6;
+      --ink-muted: #9aa7b8;
+      --amber: #f59e0b;
+      --amber-hover: #fbbf24;
+      --cyan: #38bdf8;
+      --border: #233041;
+      --border-bright: #33455d;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1140px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 20, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.55rem 0.85rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+      border-color: var(--border-bright);
+      background: var(--surface);
+    }
+
+    main {
+      padding-block: 2rem 3.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    }
+
+    .hero-main {
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border-right: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.1rem 0;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 0 0 1.75rem 0;
+      color: var(--ink-muted);
+      max-width: 56ch;
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.75rem 1.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      border: 1px solid var(--border-bright);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0b0f14;
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.35rem, 3vw, 2rem);
+      background: var(--surface-elevated);
+      gap: 1.5rem;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pills span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.35rem 0.65rem;
+    }
+
+    .stats {
+      display: grid;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .stat-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.55rem;
+    }
+
+    .stat-box strong {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .band-header {
+      padding: 1.35rem clamp(1.35rem, 3vw, 2rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .band-header h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      letter-spacing: -0.02em;
+    }
+
+    .band-header p {
+      margin: 0.45rem 0 0 0;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card:last-child {
+      border-right: none;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .card .meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) auto;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      padding: 1.1rem clamp(1.35rem, 3vw, 2rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-day {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--amber);
+    }
+
+    .schedule-time {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .passes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pass-card {
+      padding: clamp(1.35rem, 3vw, 2rem);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .pass-card:last-child {
+      border-right: none;
+      background: var(--surface-elevated);
+    }
+
+    .pass-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .pass-price {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pass-card p {
+      margin: 0;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .pass-card .btn {
+      align-self: flex-start;
+      margin-top: 0.4rem;
+    }
+
+    .register-body {
+      padding: clamp(1.35rem, 3vw, 2rem);
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 1.5rem 2.25rem;
+    }
+
+    .register-body p.lead {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border-bright);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+
+    .status-msg {
+      margin-top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--cyan);
+      min-height: 1.2rem;
+    }
+
+    .demo-note {
+      margin: 0.75rem 0 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0 2.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .register-body,
+      .cards,
+      .passes {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main,
+      .card,
+      .pass-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .card:last-child,
+      .pass-card:last-child {
+        border-bottom: none;
+      }
+
+      .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: min(100% - 1.25rem, 1140px);
+      }
+
+      .hero-actions .btn,
+      .pass-card .btn,
+      #reg-form .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-bar">
+      <div class="brand">TECHNOVA 2026</div>
+      <nav aria-label="Primary">
+        <a href="#tracks">Tracks</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#passes">Passes</a>
+        <a href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="frame hero" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <div class="eyebrow">14–16 November 2026 · Bengaluru Campus</div>
+        <h1 id="hero-title">Three days of robotics, code and music.</h1>
+        <p class="subtitle">Build autonomous bots by morning, ship real software in the 24-hour hackathon, and close each night with live indie sets under the stars.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#register">Register now</a>
+          <a class="btn btn-secondary" href="#schedule">View schedule</a>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="pills">
+          <span>Robotics</span>
+          <span>Hackathon</span>
+          <span>Music night</span>
+        </div>
+        <div class="stats">
+          <div class="stat-box">
+            <strong>1,200+</strong>
+            <span>Student builders</span>
+          </div>
+          <div class="stat-box">
+            <strong>36 hrs</strong>
+            <span>Non-stop making</span>
+          </div>
+          <div class="stat-box">
+            <strong>₹2,50,000</strong>
+            <span>Prize pool</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="tracks" class="frame">
+      <div class="band-header">
+        <h2>Three flagship arenas</h2>
+        <p>Pick one main track or team up across disciplines. Hardware kits and mentor desks stay open all weekend.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Robotics Arena</h3>
+          <p>Line-follower sprints, sumo bot knockouts, and autonomous rover navigation on an indoor obstacle course.</p>
+          <div class="meta">Team of 2–4 · Kit support included</div>
+        </article>
+        <article class="card">
+          <h3>24-Hour Hackathon</h3>
+          <p>Solve campus mobility, clean energy, or offline education challenges with working prototypes judged live.</p>
+          <div class="meta">Team of 1–4 · Overnight lab access</div>
+        </article>
+        <article class="card">
+          <h3>Music &amp; Maker Night</h3>
+          <p>Synthesizer jams, projection-mapped stage visuals, and acoustic sets by student bands every evening.</p>
+          <div class="meta">Open stage · Soundcheck at 5 PM</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule" class="frame">
+      <div class="band-header">
+        <h2>Weekend timeline</h2>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-day"><strong>Day 1 · 14 Nov</strong></div>
+        <div>Opening keynote, robotics qualifier heats, and hackathon problem reveal.</div>
+        <div class="schedule-time">09:00 AM – 09:00 PM</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-day"><strong>Day 2 · 15 Nov</strong></div>
+        <div>24-hour build sprint, hardware debugging clinics, and late-night acoustic jam.</div>
+        <div class="schedule-time">08:00 AM – Midnight</div>
+      </div>
+      <div class="schedule-row">
+        <div class="schedule-day"><strong>Day 3 · 16 Nov</strong></div>
+        <div>Demo fair, finals on the main stage, prize ceremony, and closing concert.</div>
+        <div class="schedule-time">10:00 AM – 10:00 PM</div>
+      </div>
+    </section>
+
+    <section id="passes" class="frame">
+      <div class="band-header">
+        <h2>Festival passes</h2>
+      </div>
+      <div class="passes">
+        <article class="pass-card">
+          <h3>Visitor Pass</h3>
+          <div class="pass-price">₹199</div>
+          <p>Full access to expo booths, robotics finals, and evening music stages.</p>
+          <a class="btn btn-secondary" href="#register">Get Visitor Pass</a>
+        </article>
+        <article class="pass-card">
+          <h3>Builder Pass</h3>
+          <div class="pass-price">₹499</div>
+          <p>Includes hackathon entry, robotics pit access, workbench power, and meal vouchers.</p>
+          <a class="btn btn-primary" href="#register">Get Builder Pass</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="register" class="frame">
+      <div class="band-header">
+        <h2>Reserve your spot</h2>
+      </div>
+      <div class="register-body">
+        <p class="lead">Bring your college ID at check-in. Early entries receive a welcome badge and hardware slot priority.</p>
+        <div>
+          <form id="reg-form">
+            <div class="form-group">
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="fullName" type="text" required>
+            </div>
+            <div class="form-group">
+              <label for="college-email">College email</label>
+              <input id="college-email" name="collegeEmail" type="email" required>
+            </div>
+            <div class="form-group">
+              <label for="track-pref">Track preference</label>
+              <select id="track-pref" name="trackPref">
+                <option value="Robotics">Robotics</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Music night">Music night</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Confirm registration</button>
+          </form>
+          <div id="status-msg" class="status-msg" aria-live="polite"></div>
+          <p class="demo-note">Demo form only — registrations are stored locally on this device.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>TECHNOVA 2026 · Student Maker Council</div>
+      <div>Sample event page built for offline design comparison.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('reg-form');
+      var status = document.getElementById('status-msg');
+      if (!form || !status) return;
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var name = document.getElementById('full-name').value.trim();
+        var track = document.getElementById('track-pref').value;
+        try {
+          localStorage.setItem('technova2026_last_reg', JSON.stringify({
+            name: name,
+            track: track,
+            savedAt: new Date().toISOString()
+          }));
+        } catch (err) {
+          /* ignore storage errors in restricted contexts */
+        }
+        status.textContent = 'Saved locally for ' + name + ' (' + track + ').';
+      });
+    })();
+  </script>
+</body>
+</html>

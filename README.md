@@ -30,5 +30,5 @@ All **17 projects** across the 4 sections, built offline-first and committed acr
 | Day 13 | Project 13 (Style Spy) | C · Chrome extensions | Done |
 | Day 14 | Project 14 (Tab Goblin) | C · Chrome extensions | Done |
 | Day 15 | Project 16 (Your Own Skill) | D · Skills & design | Done |
-| Day 16 | Project 17 (Same Page, New Design) | D · Skills & design | Pending |
+| Day 16 | Project 17 (Same Page, New Design) | D · Skills & design | Done |
 | Day 17 | Project 15 (One-Minute Reel Cut) + Final Review | D · Video | Pending |

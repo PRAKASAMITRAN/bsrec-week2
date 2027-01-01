@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECHNOVA 2026 — Robotics, Code &amp; Music</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f4f9;
+      color: #333333;
+      line-height: 1.4;
+    }
+
+    /* Fixed-width container causes mobile overflow & lacks responsive layout */
+    .container {
+      width: 960px;
+      margin: 0 auto;
+      padding: 15px;
+    }
+
+    header {
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+      color: #ffffff;
+      padding: 15px 0;
+    }
+
+    .nav-bar {
+      width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+    }
+
+    .brand {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      padding: 25px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .hero .eyebrow {
+      font-size: 12px;
+      color: #666666;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin: 8px 0;
+      color: #222222;
+    }
+
+    .hero p.subtitle {
+      font-size: 15px;
+      color: #555555;
+      margin: 10px auto 18px auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #6c5ce7;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-secondary {
+      background-color: #dfe6e9;
+      color: #333333;
+    }
+
+    .pills {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #555555;
+    }
+
+    .pills span {
+      background-color: #eeeeee;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin: 0 4px;
+      display: inline-block;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+      border-top: 1px solid #eeeeee;
+      padding-top: 15px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 20px;
+      color: #6c5ce7;
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: #777777;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid #dddddd;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    section h2 {
+      font-size: 22px;
+      margin-top: 0;
+      color: #222222;
+    }
+
+    .cards {
+      display: flex;
+      gap: 15px;
+    }
+
+    .card {
+      flex: 1;
+      border: 1px solid #cccccc;
+      padding: 15px;
+      background-color: #fafafa;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 17px;
+      color: #333333;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555555;
+    }
+
+    .card .meta {
+      font-size: 12px;
+      color: #777777;
+      margin-top: 10px;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #eeeeee;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .passes {
+      display: flex;
+      gap: 15px;
+    }
+
+    .pass-card {
+      flex: 1;
+      border: 1px solid #cccccc;
+      padding: 15px;
+    }
+
+    .pass-price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #6c5ce7;
+      margin: 8px 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 7px;
+      border: 1px solid #cccccc;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    .demo-note {
+      font-size: 12px;
+      color: #777777;
+      margin-top: 10px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #2d3436;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #777777;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-bar">
+      <div class="brand">TECHNOVA 2026</div>
+      <nav>
+        <a href="#tracks">Tracks</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#passes">Passes</a>
+        <a href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="eyebrow">14–16 November 2026 · Bengaluru Campus</div>
+      <h1>Three days of robotics, code and music.</h1>
+      <p class="subtitle">Build autonomous bots by morning, ship real software in the 24-hour hackathon, and close each night with live indie sets under the stars.</p>
+      <div>
+        <a class="btn" href="#register">Register now</a>
+        <a class="btn btn-secondary" href="#schedule">View schedule</a>
+      </div>
+      <div class="pills">
+        <span>Robotics</span>
+        <span>Hackathon</span>
+        <span>Music night</span>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <strong>1,200+</strong>
+          <span>Student builders</span>
+        </div>
+        <div class="stat-box">
+          <strong>36 hrs</strong>
+          <span>Non-stop making</span>
+        </div>
+        <div class="stat-box">
+          <strong>₹2,50,000</strong>
+          <span>Prize pool</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="tracks">
+      <h2>Three flagship arenas</h2>
+      <p>Pick one main track or team up across disciplines. Hardware kits and mentor desks stay open all weekend.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Robotics Arena</h3>
+          <p>Line-follower sprints, sumo bot knockouts, and autonomous rover navigation on an indoor obstacle course.</p>
+          <div class="meta">Team of 2–4 · Kit support included</div>
+        </article>
+        <article class="card">
+          <h3>24-Hour Hackathon</h3>
+          <p>Solve campus mobility, clean energy, or offline education challenges with working prototypes judged live.</p>
+          <div class="meta">Team of 1–4 · Overnight lab access</div>
+        </article>
+        <article class="card">
+          <h3>Music &amp; Maker Night</h3>
+          <p>Synthesizer jams, projection-mapped stage visuals, and acoustic sets by student bands every evening.</p>
+          <div class="meta">Open stage · Soundcheck at 5 PM</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <h2>Weekend timeline</h2>
+      <div class="schedule-row">
+        <div><strong>Day 1 · 14 Nov</strong></div>
+        <div>Opening keynote, robotics qualifier heats, and hackathon problem reveal.</div>
+        <div>09:00 AM – 09:00 PM</div>
+      </div>
+      <div class="schedule-row">
+        <div><strong>Day 2 · 15 Nov</strong></div>
+        <div>24-hour build sprint, hardware debugging clinics, and late-night acoustic jam.</div>
+        <div>08:00 AM – Midnight</div>
+      </div>
+      <div class="schedule-row">
+        <div><strong>Day 3 · 16 Nov</strong></div>
+        <div>Demo fair, finals on the main stage, prize ceremony, and closing concert.</div>
+        <div>10:00 AM – 10:00 PM</div>
+      </div>
+    </section>
+
+    <section id="passes">
+      <h2>Festival passes</h2>
+      <div class="passes">
+        <article class="pass-card">
+          <h3>Visitor Pass</h3>
+          <div class="pass-price">₹199</div>
+          <p>Full access to expo booths, robotics finals, and evening music stages.</p>
+          <a class="btn" href="#register">Get Visitor Pass</a>
+        </article>
+        <article class="pass-card">
+          <h3>Builder Pass</h3>
+          <div class="pass-price">₹499</div>
+          <p>Includes hackathon entry, robotics pit access, workbench power, and meal vouchers.</p>
+          <a class="btn" href="#register">Get Builder Pass</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="register">
+      <h2>Reserve your spot</h2>
+      <p>Bring your college ID at check-in. Early entries receive a welcome badge and hardware slot priority.</p>
+      <form id="reg-form">
+        <div class="form-group">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" type="text" required>
+        </div>
+        <div class="form-group">
+          <label for="college-email">College email</label>
+          <input id="college-email" name="collegeEmail" type="email" required>
+        </div>
+        <div class="form-group">
+          <label for="track-pref">Track preference</label>
+          <select id="track-pref" name="trackPref">
+            <option value="Robotics">Robotics</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Music night">Music night</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Confirm registration</button>
+      </form>
+      <div id="status-msg" class="status-msg" aria-live="polite"></div>
+      <p class="demo-note">Demo form only — registrations are stored locally on this device.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>TECHNOVA 2026 · Student Maker Council</div>
+    <div>Sample event page built for offline design comparison.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('reg-form');
+      var status = document.getElementById('status-msg');
+      if (!form || !status) return;
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var name = document.getElementById('full-name').value.trim();
+        var track = document.getElementById('track-pref').value;
+        try {
+          localStorage.setItem('technova2026_last_reg', JSON.stringify({
+            name: name,
+            track: track,
+            savedAt: new Date().toISOString()
+          }));
+        } catch (err) {
+          /* ignore storage errors in restricted contexts */
+        }
+        status.textContent = 'Saved locally for ' + name + ' (' + track + ').';
+      });
+    })();
+  </script>
+</body>
+</html>

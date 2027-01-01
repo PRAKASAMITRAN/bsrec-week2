@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project 17 — Same Page, New Design (Offline Comparison Studio)</title>
+  <style>
+    :root {
+      --bg: #f3f1eb;
+      --surface: #ffffff;
+      --ink: #161a1d;
+      --muted: #525b65;
+      --accent: #d9480f;
+      --teal: #0f766e;
+      --border: #dad5c9;
+      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .title-block p {
+      margin: 0.15rem 0 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    button.ctrl {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button.ctrl.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .parity-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      background: #e6f4f1;
+      color: var(--teal);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
+
+    .workspace {
+      padding: 1.15rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .stage.single {
+      grid-template-columns: 1fr;
+    }
+
+    .pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pane-head {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #faf9f6;
+    }
+
+    .pane-head a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .frame-wrap {
+      background: #e5e1d8;
+      padding: 0.75rem;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    iframe {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      height: 74vh;
+      min-height: 520px;
+      width: 100%;
+      border-radius: 6px;
+      transition: width 0.2s ease;
+    }
+
+    .mobile-mode iframe {
+      width: 375px;
+      flex-shrink: 0;
+    }
+
+    .notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .notes h2 {
+      margin: 0 0 0.6rem 0;
+      font-size: 0.98rem;
+    }
+
+    .notes ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    @media (max-width: 960px) {
+      .stage {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1>Project 17 · Same Page, New Design</h1>
+      <p>Compare <code>before.html</code> (no skill) against <code>after.html</code> and bonus <code>after-editorial.html</code> — identical copy, offline-only.</p>
+    </div>
+    <div class="controls">
+      <div class="pill-group" role="group" aria-label="Comparison layout">
+        <button class="ctrl active" data-layout="split">Side by Side</button>
+        <button class="ctrl" data-layout="after-only">After Only</button>
+        <button class="ctrl" data-layout="editorial">Bonus Editorial</button>
+      </div>
+      <div class="pill-group" role="group" aria-label="Viewport size">
+        <button class="ctrl active" data-viewport="desktop">Desktop</button>
+        <button class="ctrl" data-viewport="mobile">Phone (375px)</button>
+      </div>
+      <span id="parity-badge" class="parity-badge">Checking word parity…</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="stage" class="stage">
+      <section id="pane-before" class="pane">
+        <div class="pane-head">
+          <span>Step 1 · before.html (No Design Skill)</span>
+          <a href="before.html" target="_blank" rel="noopener">Open file ↗</a>
+        </div>
+        <div class="frame-wrap">
+          <iframe id="frame-before" src="before.html" title="Before redesign preview"></iframe>
+        </div>
+      </section>
+
+      <section id="pane-after" class="pane">
+        <div class="pane-head">
+          <span id="after-label">Step 3 · after.html (Impeccable Design Skill)</span>
+          <a id="after-link" href="after.html" target="_blank" rel="noopener">Open file ↗</a>
+        </div>
+        <div class="frame-wrap">
+          <iframe id="frame-after" src="after.html" title="After redesign preview"></iframe>
+        </div>
+      </section>
+    </div>
+
+    <section class="notes">
+      <h2>4 Key Design Changes (Same Words, Stronger Craft)</h2>
+      <ul>
+        <li><strong>Mobile-first fluid grid:</strong> Replaced fixed <code>960px</code> widths with responsive CSS Grid and <code>46px</code> touch targets so Phone (375px) mode never overflows horizontally.</li>
+        <li><strong>Intentional Daylight Studio palette:</strong> Replaced generic purple gradients and flat gray boxes with warm archival paper, crisp ink, vermilion CTA emphasis, and a dark telemetry/Builder Pass anchor.</li>
+        <li><strong>Typographic scale &amp; tabular numerals:</strong> Added fluid <code>clamp()</code> headings, constrained reading measure (<code>54ch</code>), and monospace dates/prices for rapid scanning.</li>
+        <li><strong>Accessible focus &amp; ergonomics:</strong> Added sticky frosted navigation, high-contrast <code>:focus-visible</code> rings, and reduced-motion support.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var stage = document.getElementById('stage');
+      var paneBefore = document.getElementById('pane-before');
+      var frameBefore = document.getElementById('frame-before');
+      var frameAfter = document.getElementById('frame-after');
+      var afterLabel = document.getElementById('after-label');
+      var afterLink = document.getElementById('after-link');
+      var badge = document.getElementById('parity-badge');
+
+      document.querySelectorAll('[data-layout]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-layout]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var mode = btn.dataset.layout;
+          if (mode === 'split') {
+            paneBefore.style.display = 'flex';
+            stage.classList.remove('single');
+            frameAfter.src = 'after.html';
+            afterLabel.textContent = 'Step 3 · after.html (Impeccable Design Skill)';
+            afterLink.href = 'after.html';
+          } else if (mode === 'after-only') {
+            paneBefore.style.display = 'none';
+            stage.classList.add('single');
+            frameAfter.src = 'after.html';
+            afterLabel.textContent = 'Step 3 · after.html (Impeccable Design Skill)';
+            afterLink.href = 'after.html';
+          } else {
+            paneBefore.style.display = 'flex';
+            stage.classList.remove('single');
+            frameAfter.src = 'after-editorial.html';
+            afterLabel.textContent = 'Bonus · after-editorial.html (Dark Swiss Grid)';
+            afterLink.href = 'after-editorial.html';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-viewport]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-viewport]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          stage.classList.toggle('mobile-mode', btn.dataset.viewport === 'mobile');
+        });
+      });
+
+      function normalizeText(doc) {
+        if (!doc || !doc.body) return '';
+        return doc.body.innerText.replace(/\s+/g, ' ').trim();
+      }
+
+      function checkParity() {
+        try {
+          var t1 = normalizeText(frameBefore.contentDocument);
+          var t2 = normalizeText(frameAfter.contentDocument);
+          if (!t1 || !t2) return;
+          if (t1 === t2) {
+            var count = t1.split(' ').length;
+            badge.textContent = '100% Word Parity (' + count + ' words match)';
+          } else {
+            badge.textContent = 'Word mismatch detected';
+          }
+        } catch (err) {
+          badge.textContent = 'Run python verify.py for word parity check';
+        }
+      }
+
+      frameBefore.addEventListener('load', checkParity);
+      frameAfter.addEventListener('load', checkParity);
+    })();
+  </script>
+</body>
+</html>
