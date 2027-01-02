@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Minute Reel Cut — Offline Edit Plan Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">OFFLINE · 9:16 REEL</span>
+      <div>
+        <h1>One-Minute Reel Cut</h1>
+        <p class="subtitle">Preview your edit plan, inspect cuts, and export ffmpeg + ASS captions for your own raw video.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="btn btn-secondary">
+        Load Transcript (.json)
+        <input id="transcriptInput" type="file" accept=".json,application/json" hidden />
+      </label>
+      <button id="exportPlanBtn" class="btn btn-secondary" type="button">Export edit-plan.json</button>
+      <button id="copyFfmpegBtn" class="btn btn-primary" type="button">Copy ffmpeg Command</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: 9:16 Phone Preview -->
+    <section class="card phone-col">
+      <div class="phone-frame">
+        <div class="phone-speaker"></div>
+        <div class="phone-body">
+          <div class="title-card-pill" id="previewTitleText">Agents do the work</div>
+          <div class="caption-pill" id="previewCaptionText">
+            <span class="hi">Today</span> I built an offline AI toolkit...
+          </div>
+        </div>
+        <div class="phone-foot">
+          <span>9:16</span>
+          <strong id="reelDurationBadge">0:58</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Edit Plan Timeline & Cuts -->
+    <section class="card plan-col">
+      <div class="plan-head">
+        <div>
+          <h2 id="sourceTitle">raw-video.mp4</h2>
+          <p class="muted">Red stays. Hatched gets cut. Kept duration is capped at ≤ 60s without splitting sentences.</p>
+        </div>
+        <strong id="sourceDurationText" class="muted">5:12</strong>
+      </div>
+
+      <div id="timelineBar" class="timeline-bar" aria-label="Edit plan timeline"></div>
+
+      <div class="cuts-head">
+        <h3>Detected Cuts (Click to Keep/Cut)</h3>
+        <span id="keptSummaryText" class="summary-pill">0 kept · 0.0s</span>
+      </div>
+      <div id="cutsList" class="cuts-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

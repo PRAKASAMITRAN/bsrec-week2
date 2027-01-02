@@ -1,0 +1,60 @@
+{
+  "title": "Agents do the work",
+  "duration": 312.0,
+  "segments": [
+    {
+      "start": 2.0,
+      "end": 12.5,
+      "text": "Today I built an offline AI toolkit in one week without paying for any cloud APIs.",
+      "words": [
+        { "word": "Today", "start": 2.0, "end": 2.5 },
+        { "word": "I", "start": 2.5, "end": 2.7 },
+        { "word": "built", "start": 2.7, "end": 3.2 },
+        { "word": "an", "start": 3.2, "end": 3.4 },
+        { "word": "offline", "start": 3.4, "end": 4.0 },
+        { "word": "AI", "start": 4.0, "end": 4.5 },
+        { "word": "toolkit", "start": 4.5, "end": 5.2 }
+      ]
+    },
+    {
+      "start": 13.0,
+      "end": 15.2,
+      "text": "umm, so basically"
+    },
+    {
+      "start": 23.5,
+      "end": 36.0,
+      "text": "First, I made a PDF studio with twenty-nine tools that runs right inside the browser."
+    },
+    {
+      "start": 37.0,
+      "end": 42.0,
+      "text": "First, I made a PDF studio with twenty-nine tools that runs right inside the browser."
+    },
+    {
+      "start": 50.0,
+      "end": 62.0,
+      "text": "Every single file stays on your laptop, even when your Wi-Fi is completely turned off."
+    },
+    {
+      "start": 63.0,
+      "end": 65.0,
+      "text": "uhh you know"
+    },
+    {
+      "start": 74.0,
+      "end": 86.0,
+      "text": "Next, I built a computer-based mock test engine with a live timer and negative marking."
+    },
+    {
+      "start": 95.0,
+      "end": 105.0,
+      "text": "The secret was giving my coding agent clear limits, sample inputs, and a checklist."
+    },
+    {
+      "start": 120.0,
+      "end": 135.0,
+      "text": "Now I have seventeen working tools I can actually use every day on my own laptop."
+    }
+  ]
+}
